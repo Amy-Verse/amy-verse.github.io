@@ -2,7 +2,7 @@
    To change the fonts, edit --serif and --sans below. */
 @import "base.css";
 :root {
-  --bg: light-dark(#faf3e3, #231914); --ink: light-dark(#1c2621, #f1e9de); --muted: light-dark(#56605a, #bcae9f);
+  --bg: light-dark(#faf3e3, #231914); --ink: light-dark(#231914, #faf3e3); --muted: light-dark(#56605a, #bcae9f);
   --line: light-dark(#e4d9c1, #46362b); --soft: light-dark(#f1e7d1, #32251d); --link: light-dark(#b8124f, #ff8fb4);
   --panel: light-dark(#dcefe2, #17332a); --dot: light-dark(#8fbfa2, #3d6b58); --panel-ink: light-dark(#0c3b28, #e2f3e8);
   --serif: Georgia, "Noto Serif", serif; --sans: Verdana, "DejaVu Sans", sans-serif;
@@ -12,7 +12,7 @@ body { font-size: 1.15rem; }
 aside nav, aside div p, time, main footer, main article h2, main article h3 { font-family: var(--sans); }
 main article h2 { font-size: 1.2rem; font-weight: 700; }
 main article h3 { font-size: 1.05rem; font-weight: 700; }
-aside { background: radial-gradient(circle, var(--dot) 1.5px, transparent 2px) 0 0 / 22px 22px var(--panel); color: var(--panel-ink); padding: 1.5rem 1.25rem 1.25rem; }
+aside { background: radial-gradient(circle, color-mix(in srgb, var(--dot) 55%, var(--panel)) 1px, transparent 1.5px) 0 0 / 22px 22px var(--panel); color: var(--panel-ink); padding: 1.5rem 1.25rem 1.25rem; }
 aside div { padding: 0; display: grid; justify-items: center; }
 aside div img { width: min(60vw, 15rem); }
 aside div h1 { font-size: 2.5rem; margin: .25rem 0 0; }
