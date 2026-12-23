@@ -1,0 +1,47 @@
+/* Sizes, spacing and links. Colours and fonts are set in garden-notebook.css.
+   light-dark(a, b) = a in light mode, b in dark mode. */
+:root { color-scheme: light dark; }
+body.light-theme { color-scheme: light; }
+body.dark-theme { color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: auto; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.125rem; line-height: 1.6; }
+h1, h2, h3 { font-family: var(--display); font-weight: var(--display-weight); line-height: 1.15; text-wrap: balance; overflow-wrap: break-word; }
+main article h1 { font-size: clamp(2rem, 5vw, 2.75rem); }
+main article h2 { font-size: 1.6rem; margin: 2.2em 0 .6em; }
+main article h3 { font-size: 1.3rem; margin: 2em 0 .5em; }
+main article header + div > h2:first-child { margin-top: 1em; }
+main { height: auto; }
+main article { max-width: 42rem; margin: 0; }
+main article header p, time { color: var(--muted); font-size: 1rem; }
+main a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+main a:hover { color: var(--link); text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+aside a, aside a:hover { color: inherit; }
+aside div { padding: 0; }
+aside div img { border-radius: 0; max-width: none; display: block; }
+main nav { border: 0; padding: 0; text-transform: none; font-size: 1.125rem; display: flex; gap: 1.5rem; }
+main nav a, main nav :last-child { font-size: inherit; padding: .5rem 0; border: 0; color: var(--ink); text-decoration: none; }
+main nav a:hover, main nav a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--link); text-decoration-thickness: 3px; text-underline-offset: .35em; }
+.hello p { font-size: 1.5rem; line-height: 1.4; }
+ul.notes { list-style: none; margin: 0; padding: 0; }
+ul.notes li { padding: 1rem 0; border-top: 1px solid var(--line); }
+ul.notes li > a { font-size: 1.25rem; font-family: var(--display); font-weight: var(--display-weight); }
+ul.notes time { display: block; }
+ul.notes p { margin: .25rem 0 0; }
+main article blockquote { border: 0; border-left: 4px solid var(--link); border-radius: 0; background: none; padding: 0 0 0 1.25rem; margin: 1.5em 0; font-weight: inherit; }
+main article *:not(pre) > code { color: inherit; background: var(--soft); border: 0; font-size: .88em; padding: .1em .35em; white-space: normal; }
+main article pre { background: var(--soft); border: 0; border-radius: 4px; padding: 1rem; line-height: 1.45; }
+main article hr { background: var(--line); color: var(--line); }
+.footnote { font-size: 1rem; }
+main footer { border-top: 1px solid var(--line); color: var(--muted); text-align: left; font-size: 1rem; margin: 4rem 0 0; padding: 1.25rem 0 2rem; max-width: 42rem; }
+main footer p { margin: .25rem 0; color: inherit; font-size: inherit; text-align: inherit; padding: 0; }
+main footer a { color: inherit; }
+.switch { display: flex; justify-content: center; }
+.switch button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; color: inherit; background: var(--panel); border: 2px solid transparent; border-radius: 50%; cursor: pointer; }
+.switch button:hover { border-color: currentColor; }
+/* show only the icon for the colours you would switch to */
+.switch button:not([data-next="light"]) .sun, .switch button[data-next="light"] .moon { display: none; }
+.switch svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.back { margin-top: 2.5rem; }
+@media (min-width: 480px) { main article *:not(pre) > code { white-space: nowrap; } }

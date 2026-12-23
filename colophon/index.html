@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+
+
+    <link rel="stylesheet" type="text/css" href="https://amy-verse.github.io/theme/stylesheet/style.min.css">
+
+    <link id="dark-theme-style" rel="stylesheet" type="text/css"
+          media="(prefers-color-scheme: dark)"
+    href="https://amy-verse.github.io/theme/stylesheet/dark-theme.min.css">
+
+    <link id="pygments-dark-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: dark)"
+          href="https://amy-verse.github.io/theme/pygments/monokai.min.css">
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+              media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
+          href="https://amy-verse.github.io/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="https://amy-verse.github.io/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="https://amy-verse.github.io/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="https://amy-verse.github.io/theme/font-awesome/css/solid.css">
+
+  <link rel="stylesheet" type="text/css" href="https://amy-verse.github.io/css/garden-notebook.css">
+
+<link rel="icon" href="https://amy-verse.github.io/images/favicon.png" type="image/png">
+
+
+
+
+
+
+
+
+
+ 
+
+    <meta name="author" content="Amy" />
+    <meta name="description" content="My garden on the interweb" />
+  <meta property="og:site_name" content="Amyverse"/>
+  <meta property="og:type" content="blog"/>
+  <meta property="og:title" content="Amyverse"/>
+  <meta property="og:description" content="My garden on the interweb"/>
+  <meta property="og:locale" content="en_GB"/>
+  <meta property="og:url" content="https://amy-verse.github.io"/>
+  <meta property="og:image" content="https://amy-verse.github.io/images/mascot.webp">
+
+
+
+  <title>Amyverse &ndash; Colophon</title>
+
+
+</head>
+<body >
+
+<aside>
+  <div>
+    <a href="https://amy-verse.github.io/"><img src="https://amy-verse.github.io/images/mascot.webp" alt="Amyverse"></a>
+    <h1><a href="https://amy-verse.github.io/">Amyverse</a></h1>
+    <p>My garden on the interweb</p>
+<nav aria-label="Main">
+  <a href="https://amy-verse.github.io/">Home</a>
+  <a href="https://amy-verse.github.io/notes/">Notes</a>
+  <a href="https://amy-verse.github.io/about/">About</a>
+</nav>  </div>
+  <span class="switch">
+    <button type="button" aria-label="Switch between light and dark colours">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </span>
+</aside>
+  <main>
+
+
+<article class="single">
+  <header>
+    
+    <h1 id="colophon">Colophon</h1>
+  </header>
+  <div>
+<h2>How this website is made.</h2>
+<p><strong>Built with</strong> <a href="https://getpelican.com/">Pelican</a> and my own take on the <a href="https://github.com/alexandrevicenzi/Flex">Flex</a> theme by Alexandre Vicenzi. </p>
+<p><strong>Set in</strong> Georgia for reading and Verdana for the small print.</p>
+<p><strong>The portrait</strong> is Daisy Fay, my chihuahua, in a flower crown. The image was made with <a href="https://designer.microsoft.com/">Microsoft Designer AI</a>.</p>
+<p><strong>Lives on</strong> GitHub Pages.</p>
+<p><strong>No ads, no trackers, no cookies.</strong> If you switch between light and dark, your own browser remembers which one you picked.</p>  </div>
+</article>
+
+<footer>
+<p>&copy; 2026 <a href="https://amy-verse.github.io/about/">Amy</a> &middot; <a href="https://amy-verse.github.io/colophon/">Colophon</a></p>
+<script id="dark-theme-script" src="https://amy-verse.github.io/theme/dark-theme/dark-theme.min.js"
+  data-enable-auto-detect-theme="True"
+  data-default-theme="light"></script>
+<script>
+(function () {
+  var button = document.querySelector('.switch button');
+  var device = window.matchMedia('(prefers-color-scheme: dark)');
+  function other() {
+    var chosen = localStorage.getItem('themeOverride');
+    var now = chosen === 'light' || chosen === 'dark' ? chosen : (device.matches ? 'dark' : 'light');
+    return now === 'dark' ? 'light' : 'dark';
+  }
+  function show() {
+    var next = other();
+    button.dataset.next = next;
+    button.title = 'Switch to ' + next + ' colours';
+    button.setAttribute('aria-label', button.title);
+  }
+  button.addEventListener('click', function () { theme.switch(other()); show(); });
+  device.addEventListener('change', show);
+  show();
+})();
+</script></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Amyverse ",
+  "url" : "https://amy-verse.github.io",
+  "image": "https://amy-verse.github.io/images/mascot.webp",
+  "description": "My garden on the interweb"
+}
+</script>
+</body>
+</html>

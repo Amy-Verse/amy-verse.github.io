@@ -1,0 +1,49 @@
+/* Garden notebook: two panels, notebook dots, menu under the mascot.
+   To change the fonts, edit --serif and --sans below. */
+@import "base.css";
+:root {
+  --bg: light-dark(#faf3e3, #231914); --ink: light-dark(#1c2621, #f1e9de); --muted: light-dark(#56605a, #bcae9f);
+  --line: light-dark(#e4d9c1, #46362b); --soft: light-dark(#f1e7d1, #32251d); --link: light-dark(#b8124f, #ff8fb4);
+  --panel: light-dark(#dcefe2, #17332a); --dot: light-dark(#8fbfa2, #3d6b58); --panel-ink: light-dark(#0c3b28, #e2f3e8);
+  --serif: Georgia, "Noto Serif", serif; --sans: Verdana, "DejaVu Sans", sans-serif;
+  --body: var(--serif); --display: var(--serif); --display-weight: 400;
+}
+body { font-size: 1.15rem; }
+aside nav, aside div p, time, main footer, main article h2, main article h3 { font-family: var(--sans); }
+main article h2 { font-size: 1.2rem; font-weight: 700; }
+main article h3 { font-size: 1.05rem; font-weight: 700; }
+aside { background: radial-gradient(circle, var(--dot) 1.5px, transparent 2px) 0 0 / 22px 22px var(--panel); color: var(--panel-ink); padding: 1.5rem 1.25rem 1.25rem; }
+aside div { padding: 0; display: grid; justify-items: center; }
+aside div img { width: min(60vw, 15rem); }
+aside div h1 { font-size: 2.5rem; margin: .25rem 0 0; }
+aside div p { font-size: 1rem; margin: .25rem 0 0; }
+aside nav { display: flex; gap: .25rem 1.5rem; margin-top: 1rem; font-size: 1rem; }
+aside nav a { padding: .4rem 0; }
+aside nav a:hover, aside nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--link); text-decoration-thickness: 3px; text-underline-offset: .3em; }
+main { padding: 1.5rem 1.25rem 0; }
+main article header h1, .hello p:first-child { margin-top: 0; }
+/* each note gets a dot in one of the flower-crown colours */
+ul.notes li { border: 0; padding: 0 0 1.75rem 2rem; position: relative; }
+header + ul.notes { margin-top: 1.75rem; }
+ul.notes time { font-size: .9rem; }
+ul.notes li::before { content: ""; position: absolute; left: 0; top: .55rem; width: .9rem; height: .9rem; border-radius: 50%; background: #d81e3a; }
+ul.notes li:nth-child(6n+2)::before { background: #e83e8c; } ul.notes li:nth-child(6n+3)::before { background: #f7931e; }
+ul.notes li:nth-child(6n+4)::before { background: #f5c518; } ul.notes li:nth-child(6n+5)::before { background: #17a398; }
+ul.notes li:nth-child(6n+6)::before { background: #1f6fd6; }
+aside .switch { margin-top: 1rem; }
+@media (min-width: 768px) {
+  aside { width: 21rem; height: 100vh; overflow-y: auto; padding: 2.5rem 1.5rem 1.25rem; display: flex; flex-direction: column; }
+  /* the sun/moon button sits at the foot of the panel */
+  aside .switch { margin-top: auto; padding-top: 1.5rem; }
+  aside div img { width: 17.5rem; }
+  aside div h1 { font-size: 2.9rem; }
+  aside nav { flex-direction: column; align-items: center; margin-top: 1.75rem; }
+  main { padding: 4rem 2rem 0 calc(21rem + clamp(2rem, 6vw, 6rem)); }
+}
+/* no dots behind the words */
+aside div h1 a, aside div p, aside nav a { background: var(--panel); box-shadow: 0 0 0 .3rem var(--panel); }
+aside div h1 a { display: block; line-height: 1; }
+aside div p { margin-top: .6rem; text-wrap: balance; }
+/* videos stay closed, and contact nobody, until clicked */
+.video summary { cursor: pointer; color: var(--link); font-family: var(--sans); font-size: 1rem; padding: .6rem 0; }
+.video iframe { display: block; border: 0; max-width: 100%; margin: .5rem 0 1rem; }
