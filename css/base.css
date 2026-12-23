@@ -48,3 +48,8 @@ main footer a { color: inherit; }
 .switch svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .back { margin-top: 2.5rem; }
 @media (min-width: 480px) { main article *:not(pre) > code { white-space: nowrap; } }
+main article :is(h4, h5, h6) { font-size: 1rem; margin: 1.8em 0 .5em; }
+main article h5 { font-style: italic; }
+main article h6 { color: var(--muted); }
+/* call-out icons: Flex asks for Font Awesome 5 but ships 6 */
+div.admonition p.admonition-title::before { font-family: "Font Awesome 6 Free"; font-weight: 900; margin-right: .5em; }

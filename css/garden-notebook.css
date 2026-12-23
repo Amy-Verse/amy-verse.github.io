@@ -47,3 +47,13 @@ aside div p { margin-top: .6rem; text-wrap: balance; }
 /* videos stay closed, and contact nobody, until clicked */
 .video summary { cursor: pointer; color: var(--link); font-family: var(--sans); font-size: 1rem; padding: .6rem 0; }
 .video iframe { display: block; border: 0; max-width: 100%; margin: .5rem 0 1rem; }
+/* tip and hint are purple, info is blue */
+div.admonition:is(.tip, .hint) { color: light-dark(#4b2a7b, #dcc8ff); background-color: light-dark(#eadff8, #35264f); }
+/* folding sections: grey label and triangle, like the footer (videos keep the link colour) */
+main article details:not(.video) > summary { color: var(--muted); font-family: var(--sans); font-size: 1rem; cursor: pointer; }
+main article :is(h4, h5, h6), figcaption { font-family: var(--sans); }
+main article figure figcaption { color: var(--muted); font-size: .85rem; }
+/* a quotation inside a quotation stays the same size */
+main article blockquote blockquote { font-size: inherit; }
+div.admonition.info { color: light-dark(#16447a, #bcd9ff); background-color: light-dark(#d6e7fb, #1d3252); }
+div.admonition.info p.admonition-title::before { content: "\f05a"; }
