@@ -1,0 +1,8 @@
+Hello, human. How nice of you to look in here.
+
+Made by: Amy
+Chief Entertainment Officer: Daisy Fay, a tiny chihuahua in a big flower crown
+Built with: Pelican and the Flex theme
+Lives on: GitHub Pages
+
+Looking for the robots? They have their own file next door.
