@@ -16,6 +16,8 @@
   --line: light-dark(#e4d9c1, #46362b); --soft: light-dark(#f1e7d1, #32251d); --link: light-dark(#b8124f, #ff8fb4);
   --panel: light-dark(#dcefe2, #17332a); --dot: light-dark(#8fbfa2, #3d6b58); --panel-ink: light-dark(#0c3b28, #e2f3e8);
   --text: light-dark(#231914, #e0d8c7); /* body text: softer than --ink in dark mode, so it glows less */
+  /* one set of colours for the whole site */
+  --green: #43a047; --blue: #3b86ea; --purple: #a05ad6; --red: #d81e3a; --yellow: #f5c518; --orange: #f7931e; --pink: #e83e8c;
   --serif: "Source Serif 4", Georgia, "Noto Serif", serif; --sans: Verdana, "DejaVu Sans", sans-serif;
   --body: var(--serif); --display: var(--serif); --display-weight: 400;
 }
@@ -30,21 +32,23 @@ aside div { padding: 0; display: grid; justify-items: center; }
 aside div img { width: min(60vw, 15rem); }
 aside div h1 { font-size: 2.5rem; margin: .25rem 0 0; }
 aside div p { font-size: 1rem; margin: .25rem 0 0; }
-aside nav { display: flex; gap: .25rem 1.5rem; margin-top: 1rem; font-size: 1rem; }
+aside nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem clamp(.8rem, 4vw, 1.5rem); margin-top: 1rem; font-size: 1rem; }
 aside nav a { padding: .4rem 0; }
 aside nav a:hover, aside nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--link); text-decoration-thickness: 3px; text-underline-offset: .3em; }
 main { padding: 1.5rem 1.25rem 0; }
 main article header h1, .hello p:first-child { margin-top: 0; }
-/* each note gets a dot in one of the flower-crown colours */
+/* each note gets a leaf (❦) in the colour of its category; grey without one */
 ul.notes li { border: 0; padding: 0 0 1.75rem 2rem; position: relative; }
 header + ul.notes { margin-top: 1.75rem; }
 ul.notes time { font-size: .9rem; }
-ul.notes li::before { content: ""; position: absolute; left: 0; top: .55rem; width: .9rem; height: .9rem; border-radius: 50%; background: #d81e3a; }
-ul.notes li:nth-child(6n+2)::before { background: #e83e8c; } ul.notes li:nth-child(6n+3)::before { background: #f7931e; }
-ul.notes li:nth-child(6n+4)::before { background: #f5c518; } ul.notes li:nth-child(6n+5)::before { background: #17a398; }
-ul.notes li:nth-child(6n+6)::before { background: #1f6fd6; }
+ul.notes li::before { content: "\2766" / ""; position: absolute; left: 0; top: 0; font: 1.5rem/1.875rem var(--serif); color: var(--c, var(--muted)); }
+/* the colours of the categories */
+[data-topic="everyday-life"] { --c: var(--green); } [data-topic="travels"] { --c: var(--red); } [data-topic="interweb"] { --c: var(--blue); }
+[data-topic="arts-words"], [data-topic="people-ideas"] { --c: var(--purple); }
+:is(ul.notes li[data-topic="learning-work"], .by-topic [data-topic="learning-work"] a, .topics [data-topic="learning-work"])::before { color: transparent; background: linear-gradient(135deg, var(--yellow) 35%, var(--orange) 65%) text; print-color-adjust: exact; }
 /* categories */
 main .topics { flex-wrap: wrap; gap: 0 1.25rem; margin: 1rem 0 1.75rem; font-size: .9rem; }
+.topics [data-topic]::before { content: "\2766" / ""; display: inline-block; margin-right: .35em; font: 1.25rem/1 var(--serif); color: var(--c); } /* inline-block: the line under the current category leaves it out */
 .topics, .topic { font-family: var(--sans); }
 .topic { color: var(--muted); }
 main article header p, main article header time { font-family: var(--sans); font-size: .9rem; }
@@ -70,6 +74,26 @@ aside .switch { margin-top: 1rem; }
 aside div h1 a, aside div p, aside nav a { background: var(--panel); box-shadow: 0 0 0 .3rem var(--panel); }
 aside div h1 a { display: block; line-height: 1; }
 aside div p { margin-top: .6rem; text-wrap: balance; }
+/* sub-headings link to themselves, with a grey leaf (❦) in the margin */
+main article :is(h2, h3, h4) { position: relative; scroll-margin-top: 1.5rem; }
+main a.self { color: inherit; text-decoration: none; }
+main a.self::before { content: "\2766" / ""; position: absolute; right: 100%; margin-right: .25em; color: var(--muted); font-size: .95em; font-weight: 400; line-height: inherit; }
+main a.self:hover { color: inherit; text-decoration: underline; text-decoration-color: var(--link); text-decoration-thickness: 3px; text-underline-offset: .3em; }
+main a.self:is(:hover, :focus-visible)::before { color: var(--link); }
+/* "On this page": above the text, or floating to its right where there is room */
+main .contents { display: block; text-align: left; margin: 1.25rem 0 2rem; padding: 0 0 0 1rem; border-left: 2px solid var(--line); font-family: var(--sans); font-size: .9rem; line-height: 1.4; }
+main article .contents p { margin: 0; color: var(--muted); }
+main article .contents ul { list-style: none; margin: 0; padding: 0; }
+main article .contents li { margin: .6rem 0 0; }
+main article .contents .step-1 { padding-left: 1rem; }
+main article .contents .step-2 { padding-left: 2rem; }
+main .contents a, main .contents :last-child { padding: 0; font-size: inherit; }
+main .contents a { color: var(--ink); text-decoration: none; }
+main .contents a:hover { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; }
+main article .contents + h2 { margin-top: 1em; }
+@media (min-width: 77rem) {
+  main .contents { float: right; position: sticky; top: 2rem; width: 13rem; margin: .25rem -15.5rem 0 0; max-height: calc(100vh - 4rem); overflow-y: auto; }
+}
 /* videos and posts from other sites stay covered, and contact nobody, until a click (js/video.js): wide, upright or post */
 .video { margin: 0 0 1.25em; }
 .video-cover, .video-player { display: block; width: 100%; aspect-ratio: 16 / 9; margin: 0 0 .75rem; border: 0; border-radius: 4px; }
@@ -89,7 +113,40 @@ main article .video-cover .video-maker { margin-top: .6rem; }
 .video-cover button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
 .video-privacy a { color: inherit; }
 .video-privacy a:hover { color: inherit; }
-/* "Count my visits" (js/visits.js): an on/off switch, as on the work site. The word beside it says which */
+/* the map on About (js/map.js). Before a click: the panel's dots and the pin. After: OpenStreetMap's pictures, turned grey and then tinted green */
+.map-figure { margin: 1.5rem 0 2rem;
+  --tint-light: grayscale(1) contrast(.74) brightness(1.04) sepia(.3) hue-rotate(88deg) saturate(.75);
+  --tint-dark: grayscale(1) invert(1) contrast(.68) brightness(.62) sepia(.6) hue-rotate(105deg) saturate(1.5); }
+.map { --tint: var(--tint-light); position: relative; height: 20rem; border-radius: 4px; overflow: hidden; color: var(--panel-ink);
+  background: radial-gradient(circle, color-mix(in srgb, var(--dot) 55%, var(--panel)) 1px, transparent 1.5px) 0 0 / 22px 22px var(--panel); }
+@media (prefers-color-scheme: dark) { .map { --tint: var(--tint-dark); } }
+.dark-theme .map { --tint: var(--tint-dark); }
+.light-theme .map { --tint: var(--tint-light); }
+.map .leaflet-tile-pane { filter: var(--tint); }
+.map-start { height: 100%; display: grid; place-content: center; justify-items: center; gap: 2.75rem; padding: 1rem; text-align: center; }
+.map .pin { position: relative; width: 30px; height: 40px; }
+.map .pin svg { display: block; }
+.map .pin path { fill: var(--link); stroke: var(--bg); stroke-width: 2; }
+.map .pin circle { fill: var(--bg); }
+.map .pin b { position: absolute; left: 50%; top: 100%; translate: -50% .2rem; font: 700 1rem/1 var(--sans); color: var(--panel-ink); text-shadow: 0 0 4px var(--panel), 0 0 4px var(--panel), 0 0 8px var(--panel); }
+main article .map-ask { margin: 0; font-family: var(--sans); font-size: .85rem; line-height: 1.5; text-wrap: balance; }
+.map-ask button { display: block; margin: 0 auto .9rem; min-height: 2.75rem; padding: .4rem 1.25rem; font: 700 1rem/1.2 var(--sans); color: var(--bg); background: var(--link); border: 0; border-radius: 4px; cursor: pointer; }
+.map-ask button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.map-ask span { background: var(--panel); box-shadow: 0 0 0 .3rem var(--panel); }
+.map-ask a, .map-ask a:hover, .map-figure figcaption a, .map-figure figcaption a:hover { color: inherit; }
+.map.live { background: var(--panel); }
+.map.live .leaflet-tile { width: 257px !important; height: 257px !important; mix-blend-mode: normal !important; }   /* they overlap by a hair, so no lines show between them */
+.map.live .pin { position: absolute; }
+.map.live .leaflet-bar { border: 0; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+.map.live .leaflet-bar a { width: 2.75rem; height: 2.75rem; font: 1.4rem/2.75rem var(--sans); color: var(--ink); background: var(--bg); border-color: var(--line); text-decoration: none; }
+.map.live .leaflet-bar a:is(:hover, :focus-visible) { color: var(--link); }
+.map.live .leaflet-bar a.leaflet-disabled { color: var(--muted); opacity: .6; }
+.map.live .leaflet-bar a:focus-visible { outline-offset: -4px; }
+.map-figure figcaption { margin-top: .6rem; line-height: 1.5; }
+.map-fingers, .map-figure:not(:has(.live)) .map-credit { display: none; }
+@media (pointer: coarse) { .map-figure:has(.live) .map-fingers { display: inline; } }
+@media (min-width: 44.01rem) { .map.live .pin b { left: 100%; top: .1rem; translate: none; margin-left: .15rem; } }
+/* "Count my visits" (js/visits.js): an on/off switch. The word beside it says which */
 .count-switch { margin: 0 0 1.25em; }
 .toggle { display: inline-flex; align-items: center; gap: .75rem; min-height: 2.75rem; padding: 0; border: 0; background: none; font: 700 1rem/1.2 var(--sans); color: var(--ink); cursor: pointer; }
 .toggle .track { position: relative; width: 3.5rem; height: 2rem; border: 2px solid var(--muted); border-radius: 2rem; }
@@ -119,3 +176,39 @@ div.admonition.info p.admonition-title::before { content: "\f05a"; }
   .not-found:has(img) > * { grid-column: 1; }
   .not-found:has(img) > img { grid-column: 2; grid-row: 1 / -1; max-width: none; margin: -.75rem 0 0; }
 }
+/* archive: the categories with their leaf; a year with its twelve months; lists of titles with the day in front */
+main article header .up { margin-bottom: .25rem; }
+main article :is(h1, h2, h3) small { font-size: .9rem; font-weight: 400; font-family: var(--sans); color: var(--muted); }
+main article :is(h2, h3) > a:not(.self) { color: inherit; text-decoration-color: var(--link); }
+.archive-year h2 { margin-bottom: .5rem; }
+main article .months { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: .4rem; font-family: var(--sans); font-size: .9rem; }
+main article .months li { margin: 0; }
+.months a { display: flex; justify-content: space-between; align-items: baseline; gap: .4rem; min-height: 2.5rem; padding: .55rem .6rem; border-radius: 4px; line-height: 1.4; }
+.months a { background: var(--soft); color: var(--ink); text-decoration: none; }
+.months a:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--link); text-decoration-thickness: 3px; text-underline-offset: .3em; }
+.months small { color: var(--muted); font-size: .8rem; }
+main article .by-topic { grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr)); }
+.by-topic a::before { content: "\2766" / ""; font: 1.25rem/1 var(--serif); color: var(--c); } .by-topic span { margin-right: auto; }
+main article ul.titles { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+main article ul.titles li { display: grid; grid-template-columns: 1.9rem 1fr; gap: 0 .75rem; align-items: baseline; margin: 0; padding: .3rem 0; line-height: 1.45; overflow-wrap: anywhere; }
+main article ul.titles.dated li { grid-template-columns: 4rem 1fr; }
+ul.titles time { font-size: .85rem; text-align: right; font-variant-numeric: tabular-nums; }
+/* earlier and later */
+main nav.turn-page { justify-content: space-between; align-items: baseline; margin: 2.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); font-family: var(--sans); font-size: .9rem; }
+main nav.turn-page span { color: var(--muted); }
+main nav.turn-page .later { margin-left: auto; }
+/* old posts: links and pictures that no longer exist; see-through pictures were drawn for a white page */
+.dead { text-decoration: underline dotted var(--muted); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.gone { display: inline-block; padding: .4rem .7rem; border: 1px dashed var(--muted); color: var(--muted); font-family: var(--sans); font-size: .85rem; }
+.old img { max-width: 100%; height: auto; }
+main .old :is(figcaption, .wp-caption-text, dd) { font: .85rem/1.5 var(--sans); color: var(--muted); }
+.old figure, .old dl, .old table { max-width: 100%; margin-left: 0; margin-right: 0; }
+.old img[src*="/pictures/"] { background: #fff; }
+.old > div, ul.notes li { overflow-wrap: anywhere; }
+/* search */
+.search label { display: block; margin: 1.25rem 0 .4rem; font-family: var(--sans); font-size: .9rem; color: var(--muted); }
+.search input { width: 100%; min-height: 3rem; padding: .5rem .8rem; font: 1.15rem/1.4 var(--serif); color: var(--ink); background: var(--soft); border: 2px solid var(--line); border-radius: 4px; }
+.search input:focus { border-color: var(--link); outline: 0; }
+main article .search-state { margin: 1rem 0 1.75rem; font-family: var(--sans); font-size: .9rem; color: var(--muted); }
+.found mark { background: color-mix(in srgb, var(--link) 22%, transparent); color: inherit; padding: 0 .1em; border-radius: 2px; }
+button.more { min-height: 2.75rem; padding: .4rem 1.25rem; font: 700 1rem/1.2 var(--sans); color: var(--bg); background: var(--link); border: 0; border-radius: 4px; cursor: pointer; }

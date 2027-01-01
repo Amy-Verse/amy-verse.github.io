@@ -1,4 +1,4 @@
-// Visitor counter (GoatCounter) with an on/off switch, "Count my visits". The same as the work site's.
+// Visitor counter (GoatCounter) with an on/off switch, "Count my visits".
 // In every page: <script src="…/js/visits.js" data-code="SITECODE"></script>. Leave data-code out to count nothing.
 // In the text:   <div class="count-switch"></div> becomes the switch.
 // Switched off is GoatCounter's own mark, skipgc, kept in the visitor's browser. A marked browser asks GoatCounter for nothing.

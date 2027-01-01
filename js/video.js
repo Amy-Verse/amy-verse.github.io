@@ -1,7 +1,7 @@
 // Covers every <div class="video"> in a note. Nothing is asked of the other site until a reader clicks the button.
 // The site, the title and the maker come from the line inside the box: [Title](link) by Maker, on YouTube.
 // The choice isn't stored: after a reload it is covered again. Without this script, or for a link not known here,
-// the plain link still works. The method: "Website basics - legal and privacy" in the vault.
+// the plain link still works.
 (() => {
   const make = (tag, attrs, ...inside) => {
     const element = Object.assign(document.createElement(tag), attrs);
