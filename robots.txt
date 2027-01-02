@@ -10,4 +10,4 @@ Disallow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://amy-verse.github.io/sitemap.xml
+Sitemap: https://blog.annamariamueller.de/sitemap.xml
